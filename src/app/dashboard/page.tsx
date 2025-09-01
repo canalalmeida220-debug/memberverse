@@ -2,25 +2,36 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Lock } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const modules = [
   {
+    id: 1,
     title: "Módulo 1: Instalando Ferramentas",
-    comingSoon: true,
+    comingSoon: false,
     coverUrl: "https://i.imgur.com/FiG4nES.png",
-    coverHint: "tools setup"
+    coverHint: "tools setup",
+    lessons: [
+      { id: 1, title: "Aula 1 - Como criar conta em corretoras", videoId: "9Q0ECWUNSak" },
+      { id: 2, title: "Aula 2 - Como fazer depósito nas corretoras", videoId: "9Q0ECWUNSak" },
+      { id: 3, title: "Aula 3 - Como acessar o bot", videoId: "9Q0ECWUNSak" },
+    ]
   },
   {
+    id: 2,
     title: "Módulo 2: Como usar o BOT",
     comingSoon: true,
     coverUrl: "https://i.imgur.com/KgqdNao.png",
-    coverHint: "robot automation"
+    coverHint: "robot automation",
+    lessons: []
   },
   {
+    id: 3,
     title: "Módulo 3: Como aumentar seus lucros",
     comingSoon: true,
     coverUrl: "https://i.imgur.com/k1B5MMh.png",
-    coverHint: "financial growth"
+    coverHint: "financial growth",
+    lessons: []
   },
 ];
 
@@ -37,8 +48,8 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {modules.map((module, index) => (
-          <Card key={index} className="flex flex-col overflow-hidden border-border/50 bg-card/80 backdrop-blur-lg transform hover:-translate-y-1 transition-transform duration-300">
+        {modules.map((module) => (
+          <Card key={module.id} className="flex flex-col overflow-hidden border-border/50 bg-card/80 backdrop-blur-lg transform hover:-translate-y-1 transition-transform duration-300">
             <CardHeader className="p-0">
               <div className="relative aspect-video">
                 <Image
@@ -54,10 +65,12 @@ export default function DashboardPage() {
                <CardTitle className="text-lg leading-tight">{module.title}</CardTitle>
             </CardContent>
             <CardFooter className="p-4 pt-0">
-              <Button className="w-full font-semibold" disabled={module.comingSoon}>
-                {module.comingSoon ? <Lock className="mr-2 h-4 w-4" /> : null}
-                {module.comingSoon ? "Em breve" : "Acessar Módulo"}
-                {!module.comingSoon && <ArrowRight className="ml-2 h-4 w-4" />}
+              <Button asChild className="w-full font-semibold" disabled={module.comingSoon}>
+                <Link href={!module.comingSoon ? `/dashboard/module/${module.id}` : '#'}>
+                  {module.comingSoon ? <Lock className="mr-2 h-4 w-4" /> : null}
+                  {module.comingSoon ? "Em breve" : "Acessar Módulo"}
+                  {!module.comingSoon && <ArrowRight className="ml-2 h-4 w-4" />}
+                </Link>
               </Button>
             </CardFooter>
           </Card>
