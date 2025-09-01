@@ -5,12 +5,6 @@ import Image from "next/image";
 
 const modules = [
   {
-    title: "Módulo 1: Introdução",
-    comingSoon: false,
-    coverUrl: "https://i.imgur.com/W3kzPal.png",
-    coverHint: "introduction concept"
-  },
-  {
     title: "Módulo 2: Instalando Ferramentas",
     comingSoon: true,
     coverUrl: "https://i.imgur.com/FiG4nES.png",
