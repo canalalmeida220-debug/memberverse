@@ -7,7 +7,7 @@ const modules = [
   {
     title: "Módulo 1: Introdução",
     comingSoon: false,
-    coverUrl: "https://picsum.photos/600/400",
+    coverUrl: "https://i.imgur.com/W3kzPal.png",
     coverHint: "introduction concept"
   },
   {
