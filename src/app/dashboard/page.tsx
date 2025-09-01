@@ -1,31 +1,32 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { PlayCircle, Download, Bot, TrendingUp, ArrowRight } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
+import Image from "next/image";
 
 const modules = [
   {
-    icon: <PlayCircle className="h-8 w-8 text-accent" />,
     title: "Módulo 1: Introdução",
-    description: "Comece sua jornada aqui. Entenda os conceitos básicos e a estrutura do curso.",
     comingSoon: false,
+    coverUrl: "https://picsum.photos/600/400",
+    coverHint: "introduction concept"
   },
   {
-    icon: <Download className="h-8 w-8 text-accent" />,
     title: "Módulo 2: Instalando Ferramentas",
-    description: "Prepare seu ambiente com todas as ferramentas necessárias para o sucesso.",
     comingSoon: true,
+    coverUrl: "https://picsum.photos/600/400",
+    coverHint: "tools setup"
   },
   {
-    icon: <Bot className="h-8 w-8 text-accent" />,
     title: "Módulo 3: Como usar o BOT",
-    description: "Aprenda a configurar e operar o bot para automatizar suas tarefas.",
     comingSoon: true,
+    coverUrl: "https://picsum.photos/600/400",
+    coverHint: "robot automation"
   },
   {
-    icon: <TrendingUp className="h-8 w-8 text-accent" />,
     title: "Módulo 4: Como aumentar seus lucros",
-    description: "Descubra estratégias avançadas para maximizar seus resultados financeiros.",
     comingSoon: true,
+    coverUrl: "https://picsum.photos/600/400",
+    coverHint: "financial growth"
   },
 ];
 
@@ -41,21 +42,26 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {modules.map((module, index) => (
-          <Card key={index} className="flex flex-col border-border/50 bg-card/80 backdrop-blur-lg transform hover:-translate-y-1 transition-transform duration-300">
-            <CardHeader className="flex flex-row items-center gap-4">
-              {module.icon}
-              <div>
-                <CardTitle className="text-lg">{module.title}</CardTitle>
-                <CardDescription>{module.description}</CardDescription>
+          <Card key={index} className="flex flex-col overflow-hidden border-border/50 bg-card/80 backdrop-blur-lg transform hover:-translate-y-1 transition-transform duration-300">
+            <CardHeader className="p-0">
+              <div className="relative aspect-video">
+                <Image
+                  src={module.coverUrl}
+                  alt={`Capa do ${module.title}`}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={module.coverHint}
+                />
               </div>
             </CardHeader>
-            <CardContent className="flex-grow">
-              {/* Conteúdo adicional pode ser inserido aqui no futuro */}
+            <CardContent className="flex-grow p-4">
+               <CardTitle className="text-lg leading-tight">{module.title}</CardTitle>
             </CardContent>
-            <CardFooter>
+            <CardFooter className="p-4 pt-0">
               <Button className="w-full font-semibold" disabled={module.comingSoon}>
+                {module.comingSoon ? <Lock className="mr-2 h-4 w-4" /> : null}
                 {module.comingSoon ? "Em breve" : "Acessar Módulo"}
                 {!module.comingSoon && <ArrowRight className="ml-2 h-4 w-4" />}
               </Button>
