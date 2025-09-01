@@ -13,7 +13,7 @@ const modules = [
   {
     title: "Módulo 2: Instalando Ferramentas",
     comingSoon: true,
-    coverUrl: "https://picsum.photos/600/400",
+    coverUrl: "https://i.imgur.com/FiG4nES.png",
     coverHint: "tools setup"
   },
   {
