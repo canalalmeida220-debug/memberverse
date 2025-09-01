@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { notFound } from 'next/navigation';
+import { useParams, useRouter, notFound } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -35,17 +35,16 @@ const modules = [
   },
 ];
 
-type ModulePageProps = {
-  params: { id: string };
-};
-
-export default function ModulePage({ params }: ModulePageProps) {
-  const moduleId = parseInt(params.id, 10);
+export default function ModulePage() {
+  const params = useParams();
+  const router = useRouter();
+  
+  const moduleId = parseInt(params.id as string, 10);
   const module = modules.find(m => m.id === moduleId);
   
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
 
-  if (!module) {
+  if (isNaN(moduleId) || !module) {
     notFound();
   }
 
