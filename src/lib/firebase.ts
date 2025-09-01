@@ -3,28 +3,16 @@ import { getAuth } from "firebase/auth";
 
 // INSTRUÇÕES PARA O USUÁRIO:
 // 1. Vá para o console do Firebase (https://console.firebase.google.com/).
-// 2. Crie um novo projeto ou selecione um existente.
-// 3. Vá para as Configurações do projeto > Geral.
-// 4. Em "Seus apps", clique no ícone da web (</>) para adicionar um novo app da Web ou obter a configuração de um existente.
-// 5. Copie o objeto de configuração do Firebase.
-// 6. Crie um arquivo `.env.local` na raiz do seu projeto.
-// 7. Adicione suas credenciais do Firebase ao arquivo `.env.local` como no exemplo abaixo:
-/*
-NEXT_PUBLIC_FIREBASE_API_KEY="AIza..."
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="your-project-id.firebaseapp.com"
-NEXT_PUBLIC_FIREBASE_PROJECT_ID="your-project-id"
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="your-project-id.appspot.com"
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="1234567890"
-NEXT_PUBLIC_FIREBASE_APP_ID="1:1234567890:web:..."
-*/
+// 2. Navegue até a seção de Autenticação.
+// 3. Na aba "Sign-in method", ative o provedor "Email/Password".
 
 const firebaseConfig: FirebaseOptions = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "your-api-key",
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "your-auth-domain",
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "your-project-id",
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || "your-storage-bucket",
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || "your-messaging-sender-id",
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "your-app-id",
+  projectId: "memberverse-egy0b",
+  appId: "1:453739677515:web:ca1f39d3d7576fe8a40ace",
+  storageBucket: "memberverse-egy0b.firebasestorage.app",
+  apiKey: "AIzaSyDDEB0KhfZkydgUf0vzY_JQN4pvB7xdST4",
+  authDomain: "memberverse-egy0b.firebaseapp.com",
+  messagingSenderId: "453739677515",
 };
 
 // Inicializa o Firebase
