@@ -5,19 +5,19 @@ import Image from "next/image";
 
 const modules = [
   {
-    title: "Módulo 2: Instalando Ferramentas",
+    title: "Módulo 1: Instalando Ferramentas",
     comingSoon: true,
     coverUrl: "https://i.imgur.com/FiG4nES.png",
     coverHint: "tools setup"
   },
   {
-    title: "Módulo 3: Como usar o BOT",
+    title: "Módulo 2: Como usar o BOT",
     comingSoon: true,
     coverUrl: "https://i.imgur.com/KgqdNao.png",
     coverHint: "robot automation"
   },
   {
-    title: "Módulo 4: Como aumentar seus lucros",
+    title: "Módulo 3: Como aumentar seus lucros",
     comingSoon: true,
     coverUrl: "https://i.imgur.com/k1B5MMh.png",
     coverHint: "financial growth"
