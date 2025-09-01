@@ -18,7 +18,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { LayoutGrid, Loader2, LogOut, User as UserIcon } from 'lucide-react';
+import { Target, Loader2, LogOut, User as UserIcon } from 'lucide-react';
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -65,8 +65,8 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen w-full flex-col bg-muted/20">
       <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-lg md:px-6 z-10">
         <Link href="/dashboard" className="flex items-center gap-2 font-semibold">
-          <LayoutGrid className="h-6 w-6 text-primary" />
-          <span className="">MemberVerse</span>
+          <Target className="h-6 w-6 text-primary" />
+          <span className="">Sniper Club</span>
         </Link>
         <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
           <div className="ml-auto flex-1 sm:flex-initial"></div>

@@ -3,7 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
-import { LayoutGrid, Loader2 } from 'lucide-react';
+import { Loader2, Target } from 'lucide-react';
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -31,8 +31,8 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
       
       <div className="mb-8 flex flex-col items-center text-center">
         <div className="mb-4 flex items-center gap-3">
-          <LayoutGrid className="h-10 w-10 text-primary" />
-          <h1 className="text-4xl font-bold text-foreground">MemberVerse</h1>
+          <Target className="h-10 w-10 text-primary" />
+          <h1 className="text-4xl font-bold text-foreground">Sniper Club</h1>
         </div>
         <p className="text-muted-foreground">Sua área de membros moderna e completa.</p>
       </div>

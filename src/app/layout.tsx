@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'MemberVerse',
+  title: 'Sniper Club',
   description: 'Sua área de membros moderna e completa.',
 };
 
