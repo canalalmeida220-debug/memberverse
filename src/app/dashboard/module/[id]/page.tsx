@@ -1,7 +1,10 @@
+"use client";
+
+import { useState } from 'react';
 import { notFound } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
 // Simulating the data structure from the dashboard page
@@ -22,10 +25,26 @@ const modules = [
 export default function ModulePage({ params }: { params: { id: string } }) {
   const moduleId = parseInt(params.id, 10);
   const module = modules.find(m => m.id === moduleId);
+  
+  const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
 
   if (!module) {
     notFound();
   }
+
+  const handleNext = () => {
+    if (currentLessonIndex < module.lessons.length - 1) {
+      setCurrentLessonIndex(currentLessonIndex + 1);
+    }
+  };
+
+  const handlePrev = () => {
+    if (currentLessonIndex > 0) {
+      setCurrentLessonIndex(currentLessonIndex - 1);
+    }
+  };
+
+  const currentLesson = module.lessons[currentLessonIndex];
 
   return (
     <div className="flex flex-col gap-8">
@@ -41,27 +60,47 @@ export default function ModulePage({ params }: { params: { id: string } }) {
         </h1>
       </div>
 
-      <div className="space-y-6">
-        {module.lessons.map((lesson, index) => (
-          <Card key={lesson.id} className="overflow-hidden border-border/50 bg-card/80 backdrop-blur-lg">
-            <CardHeader>
-              <CardTitle className="text-xl">{`${index + 1}. ${lesson.title}`}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="aspect-video overflow-hidden rounded-lg">
-                <iframe
-                  src={`https://www.youtube.com/embed/${lesson.videoId}`}
-                  title={lesson.title}
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="w-full h-full"
-                ></iframe>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      {currentLesson ? (
+        <Card className="overflow-hidden border-border/50 bg-card/80 backdrop-blur-lg">
+          <CardHeader>
+            <CardTitle className="text-2xl">{currentLesson.title}</CardTitle>
+            <CardDescription>
+              Aula {currentLessonIndex + 1} de {module.lessons.length}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="aspect-video overflow-hidden rounded-lg mb-4">
+              <iframe
+                src={`https://www.youtube.com/embed/${currentLesson.videoId}`}
+                title={currentLesson.title}
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full"
+              ></iframe>
+            </div>
+            <div className="flex justify-between">
+              <Button onClick={handlePrev} disabled={currentLessonIndex === 0}>
+                <ChevronLeft className="mr-2 h-4 w-4" />
+                Aula Anterior
+              </Button>
+              <Button onClick={handleNext} disabled={currentLessonIndex === module.lessons.length - 1}>
+                Próxima Aula
+                <ChevronRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      ) : (
+         <Card className="overflow-hidden border-border/50 bg-card/80 backdrop-blur-lg">
+           <CardHeader>
+             <CardTitle className="text-2xl">Módulo sem aulas</CardTitle>
+           </CardHeader>
+           <CardContent>
+             <p className="text-muted-foreground">Este módulo ainda não possui aulas cadastradas.</p>
+           </CardContent>
+         </Card>
+      )}
     </div>
   );
 }
