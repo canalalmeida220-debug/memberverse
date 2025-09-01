@@ -31,10 +31,12 @@ const modules = [
   {
     id: 3,
     title: "Módulo 3: Como aumentar seus lucros",
-    comingSoon: true,
+    comingSoon: false,
     coverUrl: "https://i.imgur.com/k1B5MMh.png",
     coverHint: "financial growth",
-    lessons: []
+    lessons: [
+      { id: 1, title: "Aula 1 - Se torne nosso sócio", videoId: "9Q0ECWUNSak" }
+    ]
   },
 ];
 
