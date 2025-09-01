@@ -35,7 +35,11 @@ const modules = [
   },
 ];
 
-export default function ModulePage({ params }: { params: { id: string } }) {
+type ModulePageProps = {
+  params: { id: string };
+};
+
+export default function ModulePage({ params }: ModulePageProps) {
   const moduleId = parseInt(params.id, 10);
   const module = modules.find(m => m.id === moduleId);
   
