@@ -19,7 +19,7 @@ const modules = [
   {
     title: "Módulo 3: Como usar o BOT",
     comingSoon: true,
-    coverUrl: "https://picsum.photos/600/400",
+    coverUrl: "https://i.imgur.com/KgqdNao.png",
     coverHint: "robot automation"
   },
   {
