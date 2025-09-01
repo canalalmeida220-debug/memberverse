@@ -25,7 +25,7 @@ const modules = [
   {
     title: "Módulo 4: Como aumentar seus lucros",
     comingSoon: true,
-    coverUrl: "https://picsum.photos/600/400",
+    coverUrl: "https://i.imgur.com/k1B5MMh.png",
     coverHint: "financial growth"
   },
 ];
