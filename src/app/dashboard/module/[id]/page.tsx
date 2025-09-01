@@ -18,7 +18,14 @@ const modules = [
       { id: 3, title: "Aula 3 - Como acessar o bot", videoId: "9Q0ECWUNSak" },
     ]
   },
-  { id: 2, title: "Módulo 2: Como usar o BOT", lessons: [] },
+  {
+    id: 2,
+    title: "Módulo 2: Como usar o BOT",
+    lessons: [
+      { id: 1, title: "Aula 1 - Como acessar o BOT", videoId: "9Q0ECWUNSak" },
+      { id: 2, title: "Aula 2 - Estratégia para maximizar lucros", videoId: "9Q0ECWUNSak" },
+    ]
+  },
   { id: 3, title: "Módulo 3: Como aumentar seus lucros", lessons: [] },
 ];
 
