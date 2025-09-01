@@ -24,10 +24,10 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center p-4">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden p-4">
       <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[radial-gradient(theme(colors.border)_1px,transparent_1px)] [background-size:20px_20px]"></div>
-      <div className="absolute left-0 top-1/4 z-0 h-32 w-32 rounded-full bg-accent/20 blur-3xl filter md:h-52 md:w-52"></div>
-      <div className="absolute right-0 top-1/2 z-0 h-32 w-32 rounded-full bg-primary/20 blur-3xl filter md:h-52 md:w-52"></div>
+      <div className="absolute -left-16 -top-16 z-0 h-48 w-48 rounded-full bg-accent/20 blur-3xl filter md:h-72 md:w-72"></div>
+      <div className="absolute -right-16 -bottom-16 z-0 h-48 w-48 rounded-full bg-primary/20 blur-3xl filter md:h-72 md:w-72"></div>
       
       <div className="mb-8 flex flex-col items-center text-center">
         <div className="mb-4 flex items-center gap-3">
