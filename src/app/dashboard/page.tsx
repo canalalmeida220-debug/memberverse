@@ -3,40 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Lock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-
-const modules = [
-  {
-    id: 1,
-    title: "Módulo 1: Instalando Ferramentas",
-    comingSoon: false,
-    coverUrl: "https://i.imgur.com/FiG4nES.png",
-    coverHint: "tools setup",
-    lessons: [
-      { id: 1, title: "Aula 1 - Como criar conta em corretoras", videoId: "1SfOIhTZ7PU" },
-      { id: 2, title: "Aula 2 - Como fazer depósito nas corretoras", videoId: "m9YWEOR-hL8" },
-    ]
-  },
-  {
-    id: 2,
-    title: "Módulo 2: Como usar o BOT",
-    comingSoon: false,
-    coverUrl: "https://i.imgur.com/KgqdNao.png",
-    coverHint: "robot automation",
-    lessons: [
-      { id: 1, title: "Aula 1 - Como acessar o BOT", videoId: "aaPULNYW8jA" },
-    ]
-  },
-  {
-    id: 3,
-    title: "Módulo 3: Como aumentar seus lucros",
-    comingSoon: true,
-    coverUrl: "https://i.imgur.com/k1B5MMh.png",
-    coverHint: "financial growth",
-    lessons: [
-      { id: 1, title: "Aula 1 - Se torne nosso sócio", videoId: "9Q0ECWUNSak" }
-    ]
-  },
-];
+import { modules } from "@/lib/modules";
 
 export default function DashboardPage() {
   return (
