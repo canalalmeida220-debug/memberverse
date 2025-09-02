@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
+import { Separator } from '@/components/ui/separator';
 
 // Simulating the data structure from the dashboard page
 const modules = [
@@ -13,23 +14,23 @@ const modules = [
     id: 1,
     title: "Módulo 1: Instalando Ferramentas",
     lessons: [
-      { id: 1, title: "Aula 1 - Como criar conta em corretoras", videoId: "9Q0ECWUNSak" },
-      { id: 2, title: "Aula 2 - Como fazer depósito nas corretoras", videoId: "9Q0ECWUNSak" },
+      { id: 1, title: "Aula 1 - Como criar conta em corretoras", videoId: "9Q0ECWUNSak", description: "Nesta aula, você aprenderá o passo a passo para criar sua conta nas principais corretoras. <a href='https://www.corretora1.com' target='_blank' rel='noopener noreferrer' class='text-primary hover:underline'>Clique aqui para acessar a Corretora 1</a>." },
+      { id: 2, title: "Aula 2 - Como fazer depósito nas corretoras", videoId: "9Q0ECWUNSak", description: "Siga este guia para depositar fundos em sua conta de forma segura. Para mais detalhes, <a href='#' class='text-primary hover:underline'>consulte nosso artigo</a>." },
     ]
   },
   {
     id: 2,
     title: "Módulo 2: Como usar o BOT",
     lessons: [
-      { id: 1, title: "Aula 1 - Como acessar o BOT", videoId: "9Q0ECWUNSak" },
-      { id: 2, title: "Aula 2 - Estratégia para maximizar lucros", videoId: "9Q0ECWUNSak" },
+      { id: 1, title: "Aula 1 - Como acessar o BOT", videoId: "9Q0ECWUNSak", description: "Acesse o bot através do <a href='#' class='text-primary hover:underline'>link exclusivo para membros</a>." },
+      { id: 2, title: "Aula 2 - Estratégia para maximizar lucros", videoId: "9Q0ECWUNSak", description: "Aprenda a estratégia que nossos especialistas usam. <a href='#' class='text-primary hover:underline'>Baixe o material de apoio aqui</a>." },
     ]
   },
   {
     id: 3,
     title: "Módulo 3: Como aumentar seus lucros",
     lessons: [
-        { id: 1, title: "Aula 1 - Se torne nosso sócio", videoId: "9Q0ECWUNSak" }
+        { id: 1, title: "Aula 1 - Se torne nosso sócio", videoId: "9Q0ECWUNSak", description: "Descubra como você pode se tornar um sócio e participar dos lucros. <a href='#' class='text-primary hover:underline'>Saiba mais sobre o programa de sócios</a>." }
     ]
   },
 ];
@@ -84,7 +85,7 @@ export default function ModulePage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="aspect-video overflow-hidden rounded-lg mb-4">
+            <div className="aspect-video overflow-hidden rounded-lg mb-6">
               <iframe
                 src={`https://www.youtube.com/embed/${currentLesson.videoId}`}
                 title={currentLesson.title}
@@ -94,7 +95,19 @@ export default function ModulePage() {
                 className="w-full h-full"
               ></iframe>
             </div>
-            <div className="flex justify-between">
+
+            {currentLesson.description && (
+              <>
+                <Separator className="mb-6" />
+                <div className="prose prose-invert max-w-none text-muted-foreground">
+                  <h3 className="text-lg font-semibold text-foreground mb-2">Descrição</h3>
+                  <div dangerouslySetInnerHTML={{ __html: currentLesson.description }} />
+                </div>
+                <Separator className="mt-6 mb-6" />
+              </>
+            )}
+            
+            <div className="flex justify-between mt-4">
               <Button onClick={handlePrev} disabled={currentLessonIndex === 0}>
                 <ChevronLeft className="mr-2 h-4 w-4" />
                 Aula Anterior
