@@ -22,7 +22,7 @@ const modules = [
     id: 2,
     title: "Módulo 2: Como usar o BOT",
     lessons: [
-      { id: 1, title: "Aula 1 - Como acessar o BOT", videoId: "9Q0ECWUNSak", description: "Acesse o bot através do <a href='#' class='text-primary hover:underline'>link exclusivo para membros</a>." },
+      { id: 1, title: "Aula 1 - Como acessar o BOT", videoId: "aaPULNYW8jA", description: "Acesse o bot através do <a href='https://t.me/PumpSniperClub_bot/?start=AMTQWV0T' target='_blank' rel='noopener noreferrer' class='text-primary hover:underline'>link exclusivo para membros</a>." },
       { id: 2, title: "Aula 2 - Estratégia para maximizar lucros", videoId: "9Q0ECWUNSak", description: "Aprenda a estratégia que nossos especialistas usam. <a href='#' class='text-primary hover:underline'>Baixe o material de apoio aqui</a>." },
     ]
   },
