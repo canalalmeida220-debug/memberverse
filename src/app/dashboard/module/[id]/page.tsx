@@ -14,7 +14,7 @@ const modules = [
     id: 1,
     title: "Módulo 1: Instalando Ferramentas",
     lessons: [
-      { id: 1, title: "Aula 1 - Como criar conta em corretoras", videoId: "1SfOIhTZ7PU", description: "Nesta aula, você aprenderá o passo a passo para criar sua conta nas principais corretoras. <a href='https://www.corretora1.com' target='_blank' rel='noopener noreferrer' class='text-primary hover:underline'>Clique aqui para acessar a Corretora 1</a>." },
+      { id: 1, title: "Aula 1 - Como criar conta em corretoras", videoId: "1SfOIhTZ7PU", description: "Nesta aula, você aprenderá o passo a passo para criar sua conta nas principais corretoras. <a href='https://www.bybit.com/invite?ref=PJ9KGQO' target='_blank' rel='noopener noreferrer' class='text-primary hover:underline'>Clique aqui para acessar a Corretora 1</a>." },
       { id: 2, title: "Aula 2 - Como fazer depósito nas corretoras", videoId: "9Q0ECWUNSak", description: "Siga este guia para depositar fundos em sua conta de forma segura. Para mais detalhes, <a href='#' class='text-primary hover:underline'>consulte nosso artigo</a>." },
     ]
   },
