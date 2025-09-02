@@ -15,7 +15,6 @@ const modules = [
     lessons: [
       { id: 1, title: "Aula 1 - Como criar conta em corretoras", videoId: "9Q0ECWUNSak" },
       { id: 2, title: "Aula 2 - Como fazer depósito nas corretoras", videoId: "9Q0ECWUNSak" },
-      { id: 3, title: "Aula 3 - Como acessar o bot", videoId: "9Q0ECWUNSak" },
     ]
   },
   {
