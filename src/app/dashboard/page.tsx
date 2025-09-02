@@ -12,8 +12,8 @@ const modules = [
     coverUrl: "https://i.imgur.com/FiG4nES.png",
     coverHint: "tools setup",
     lessons: [
-      { id: 1, title: "Aula 1 - Como criar conta em corretoras", videoId: "9Q0ECWUNSak" },
-      { id: 2, title: "Aula 2 - Como fazer depósito nas corretoras", videoId: "9Q0ECWUNSak" },
+      { id: 1, title: "Aula 1 - Como criar conta em corretoras", videoId: "1SfOIhTZ7PU" },
+      { id: 2, title: "Aula 2 - Como fazer depósito nas corretoras", videoId: "m9YWEOR-hL8" },
     ]
   },
   {
@@ -23,14 +23,14 @@ const modules = [
     coverUrl: "https://i.imgur.com/KgqdNao.png",
     coverHint: "robot automation",
     lessons: [
-      { id: 1, title: "Aula 1 - Como acessar o BOT", videoId: "9Q0ECWUNSak" },
+      { id: 1, title: "Aula 1 - Como acessar o BOT", videoId: "aaPULNYW8jA" },
       { id: 2, title: "Aula 2 - Estratégia para maximizar lucros", videoId: "9Q0ECWUNSak" },
     ]
   },
   {
     id: 3,
     title: "Módulo 3: Como aumentar seus lucros",
-    comingSoon: false,
+    comingSoon: true,
     coverUrl: "https://i.imgur.com/k1B5MMh.png",
     coverHint: "financial growth",
     lessons: [
