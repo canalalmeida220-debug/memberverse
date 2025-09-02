@@ -24,7 +24,6 @@ const modules = [
     coverHint: "robot automation",
     lessons: [
       { id: 1, title: "Aula 1 - Como acessar o BOT", videoId: "aaPULNYW8jA" },
-      { id: 2, title: "Aula 2 - Estratégia para maximizar lucros", videoId: "9Q0ECWUNSak" },
     ]
   },
   {
